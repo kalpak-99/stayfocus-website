@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found | StayFocus</title>
+    <meta name="description" content="This StayFocus page could not be found. Return to the homepage or browse the app features.">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#07070c">
+    <link rel="icon" type="image/webp" href="/assets/stayfocus-logo-v1-128.webp" sizes="128x128">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: #07070c;
+            color: #f0f0f5;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.6;
+        }
+        main { width: min(100%, 620px); text-align: center; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; color: #f0f0f5; font-weight: 700; text-decoration: none; }
+        .brand img { width: 40px; height: 40px; border-radius: 10px; }
+        .code { margin: 52px 0 0; color: #c9a84c; font-size: clamp(4rem, 16vw, 7rem); font-weight: 800; line-height: 1; letter-spacing: -.06em; }
+        h1 { margin: 16px 0 10px; font-size: clamp(1.7rem, 6vw, 2.3rem); }
+        p { margin: 0 auto; max-width: 38rem; color: #a5a5b5; }
+        nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+        nav a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border: 1px solid rgba(201,168,76,.3); border-radius: 999px; color: #e8d48b; text-decoration: none; }
+        nav a:first-child { background: #c9a84c; color: #07070c; font-weight: 700; }
+        nav a:focus-visible { outline: 3px solid #e8d48b; outline-offset: 3px; }
+    </style>
+</head>
+<body>
+    <main>
+        <a class="brand" href="/" aria-label="StayFocus home">
+            <img src="/assets/stayfocus-logo-v1-64.webp" alt="" width="40" height="40">
+            <span>StayFocus</span>
+        </a>
+        <p class="code" aria-hidden="true">404</p>
+        <h1>We couldn't find that page</h1>
+        <p>The link may be outdated, or the address may have a typo. Head back to StayFocus or browse the main sections.</p>
+        <nav aria-label="Helpful links">
+            <a href="/">Homepage</a>
+            <a href="/#features">Features</a>
+            <a href="/#screenshots">App preview</a>
+            <a href="/#faq">FAQ</a>
+        </nav>
+    </main>
+</body>
+</html>

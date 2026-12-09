@@ -3,34 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StayFocus: YouTube Study App Without Shorts</title>
-    <meta name="description" content="Android YouTube study app with Shorts filtering, a Pomodoro timer and study tracking. No login or personal/study data collection by HKion right now.">
+    <title>StayFocus: Android YouTube Study App Without Shorts</title>
+    <meta name="description" content="Android study app with YouTube Shorts filtering, a Pomodoro timer and study tracking. No login or HKion app-data collection.">
     <meta name="author" content="HKion">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#07070c">
     <link rel="canonical" href="https://www.stayfocus.in/">
     <meta property="og:site_name" content="StayFocus">
     <meta property="og:locale" content="en_IN">
-    <meta property="og:title" content="StayFocus: YouTube Study App Without Shorts">
+    <meta property="og:title" content="StayFocus: Android YouTube Study App Without Shorts">
     <meta property="og:description" content="An Android study app with educational videos, a Pomodoro timer and study tracking. Keep Shorts out of your study feed.">
     <meta property="og:url" content="https://www.stayfocus.in/">
-    <meta property="og:image" content="https://www.stayfocus.in/logo%20stayfocus.jpg">
+    <meta property="og:image" content="https://www.stayfocus.in/assets/stayfocus-social-v1.jpg">
     <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1254">
-    <meta property="og:image:height" content="1254">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1200">
     <meta property="og:image:alt" content="StayFocus app icon with a student reading beneath a golden light">
     <meta name="twitter:image:alt" content="StayFocus app icon with a student reading beneath a golden light">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="StayFocus: YouTube Study App Without Shorts">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="StayFocus: Android YouTube Study App Without Shorts">
     <meta name="twitter:description" content="An Android study app with educational videos, a Pomodoro timer and study tracking. Keep Shorts out of your study feed.">
-    <meta name="twitter:image" content="https://www.stayfocus.in/logo%20stayfocus.jpg">
-    <link rel="icon" type="image/jpeg" href="logo stayfocus.jpg">
-    <link rel="apple-touch-icon" href="logo stayfocus.jpg">
+    <meta name="twitter:image" content="https://www.stayfocus.in/assets/stayfocus-social-v1.jpg">
+    <link rel="icon" type="image/webp" href="/assets/stayfocus-logo-v1-128.webp" sizes="128x128">
+    <link rel="apple-touch-icon" href="/assets/stayfocus-touch-v1.png" sizes="180x180">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Space+Grotesk:wght@500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Space+Grotesk:wght@500;600;700;800&amp;display=swap" rel="stylesheet"></noscript>
+    <style>
+        :root { --bg: #07070c; --gold: #c9a84c; --gold-l: #e8d48b; --gold-bdr: rgba(201,168,76,.15); --txt: #f0f0f5; --txt2: #8c8ca0; }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { background: var(--bg); color: var(--txt); scroll-behavior: smooth; }
+        body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--txt); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; max-width: 100%; }
+        .skip-link { position: absolute; top: -60px; left: 24px; z-index: 2000; padding: 10px 16px; background: var(--gold-l); color: var(--bg); border-radius: 8px; font-weight: 700; }
+        .skip-link:focus { top: 12px; }
+        #navbar { position: fixed; inset: 0 0 auto; z-index: 1000; padding: 16px 0; background: rgba(7,7,12,.9); }
+        .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+        .nav-brand { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 1.2rem; }
+        .nav-logo { width: 36px; height: 36px; border-radius: 10px; }
+        .nav-links { display: flex; gap: 28px; }
+        .nav-link { color: var(--txt2); font-size: .9rem; }
+        .btn-nav { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border: 1px solid var(--gold-bdr); border-radius: 14px; background: rgba(201,168,76,.08); color: var(--gold); font-weight: 600; font-size: .85rem; }
+        #hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 120px 24px 80px; text-align: center; }
+        .hero-content { position: relative; z-index: 2; width: 100%; max-width: 700px; }
+        .hero-title { margin: 0 0 20px; font-family: "Space Grotesk", Inter, sans-serif; font-size: clamp(3.5rem, 10vw, 6rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+        .hero-title-context { display: block; margin-top: 12px; color: var(--txt2); font-family: Inter, -apple-system, sans-serif; font-size: clamp(1rem, 2.8vw, 1.35rem); font-weight: 600; line-height: 1.3; letter-spacing: 0; }
+        .gold { color: var(--gold); }
+        .hero-tagline { margin: 0 0 12px; color: var(--txt2); font-size: clamp(1.15rem, 3vw, 1.5rem); font-weight: 500; }
+        .hero-tagline em { color: var(--gold); font-style: normal; font-weight: 600; }
+        .hero-desc { max-width: 34rem; margin: 0 auto 36px; color: #77778b; font-size: .98rem; line-height: 1.7; }
+        .hero-cta { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 36px; }
+        .btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 28px; background: linear-gradient(135deg, var(--gold), #8b7535); color: #0a0a0a; font-weight: 700; }
+        .btn-lg { padding: 18px 44px; font-size: 1.05rem; }
+        .hero-note { color: #77778b; font-size: .82rem; letter-spacing: .03em; }
+        .hero-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .pill { padding: 8px 18px; border: 1px solid var(--gold-bdr); border-radius: 100px; background: rgba(201,168,76,.08); color: var(--gold-l); font-size: .84rem; font-weight: 500; }
+        @media (max-width: 640px) {
+            .nav-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 12px; padding: 0 16px; }
+            .nav-brand { gap: 8px; font-size: 1.05rem; }
+            .nav-logo { width: 32px; height: 32px; }
+            .btn-nav { grid-column: 2; grid-row: 1; gap: 6px; padding: 8px 12px; font-size: .76rem; white-space: nowrap; }
+            .nav-links { display: flex; grid-column: 1 / -1; grid-row: 2; width: 100%; gap: 22px; overflow-x: auto; padding: 10px 2px 3px; }
+            .nav-link { flex: 0 0 auto; font-size: .84rem; }
+            #navbar { padding: 10px 0; }
+            #hero { padding: 146px 20px 64px; }
+            .hero-title { font-size: clamp(2.8rem, 12vw, 3.6rem); }
+            .hero-pills { max-width: 500px; margin: 0 auto; gap: 8px; }
+            .pill { padding: 8px 12px; font-size: .78rem; }
+        }
+        @media (max-width: 380px) {
+            .nav-inner { padding-right: 12px; padding-left: 12px; column-gap: 8px; }
+            .nav-brand { gap: 6px; font-size: .98rem; }
+            .nav-logo { width: 30px; height: 30px; }
+            .btn-nav { padding: 8px 9px; font-size: .72rem; }
+            #hero { padding-right: 16px; padding-left: 16px; }
+            .hero-title { font-size: 2.75rem; }
+            .pill { padding: 7px 10px; }
+        }
+    </style>
+    <link rel="preload" href="style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="style.css"></noscript>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -47,7 +102,7 @@
     <nav id="navbar" aria-label="Main navigation">
         <div class="nav-inner">
             <a href="/" class="nav-brand" aria-label="StayFocus Home">
-                <img src="logo stayfocus.jpg" alt="StayFocus" class="nav-logo" width="36" height="36">
+                <img src="/assets/stayfocus-logo-v1-64.webp" srcset="/assets/stayfocus-logo-v1-64.webp 64w, /assets/stayfocus-logo-v1-128.webp 128w, /assets/stayfocus-logo-v1-256.webp 256w" sizes="36px" alt="StayFocus" class="nav-logo" width="36" height="36">
                 <span>StayFocus</span>
             </a>
             <div class="nav-links">
@@ -126,7 +181,7 @@
 
             <!-- StayFocus reveal -->
             <div class="sf-reveal" id="sfReveal">
-                <img src="logo stayfocus.jpg" alt="StayFocus" class="sf-logo" width="120" height="120">
+                <img src="/assets/stayfocus-logo-v1-128.webp" srcset="/assets/stayfocus-logo-v1-128.webp 128w, /assets/stayfocus-logo-v1-256.webp 256w" sizes="120px" alt="StayFocus" class="sf-logo" width="120" height="120" decoding="async">
                 <h2 class="sf-title">Stay<span class="gold">Focus</span></h2>
                 <p class="sf-sub">There's a better way.</p>
             </div>
@@ -200,7 +255,7 @@
             <div class="showcase-row reveal">
                 <div class="showcase-phone">
                     <div class="phone-frame">
-                        <img src="app screenshot 2 home feed.jpg" alt="StayFocus home feed showing educational videos" width="513" height="1072" loading="lazy" decoding="async">
+                        <img src="/assets/home-feed-v1-513.webp" srcset="/assets/home-feed-v1-256.webp 256w, /assets/home-feed-v1-513.webp 513w" sizes="(max-width: 640px) 68vw, 250px" alt="StayFocus home feed showing educational videos" width="513" height="1072" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="showcase-info">
@@ -214,7 +269,7 @@
             <div class="showcase-row reverse reveal">
                 <div class="showcase-phone">
                     <div class="phone-frame">
-                        <img src="app screenshot.jpg" alt="StayFocus profile and Pomodoro timer" width="513" height="1066" loading="lazy" decoding="async">
+                        <img src="/assets/pomodoro-v1-513.webp" srcset="/assets/pomodoro-v1-256.webp 256w, /assets/pomodoro-v1-513.webp 513w" sizes="(max-width: 640px) 68vw, 250px" alt="StayFocus profile and Pomodoro timer" width="513" height="1066" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="showcase-info">
@@ -228,7 +283,7 @@
             <div class="showcase-row reveal">
                 <div class="showcase-phone">
                     <div class="phone-frame">
-                        <img src="app screenshot 3.jpg" alt="StayFocus study streak and activity heatmap" width="513" height="1061" loading="lazy" decoding="async">
+                        <img src="/assets/study-streak-v1-513.webp" srcset="/assets/study-streak-v1-256.webp 256w, /assets/study-streak-v1-513.webp 513w" sizes="(max-width: 640px) 68vw, 250px" alt="StayFocus study streak and activity heatmap" width="513" height="1061" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="showcase-info">
@@ -242,7 +297,7 @@
             <div class="showcase-row reverse reveal">
                 <div class="showcase-phone">
                     <div class="phone-frame">
-                        <img src="app screenshot 4.jpg" alt="StayFocus study hours tracking and sponsor skipping" width="513" height="1067" loading="lazy" decoding="async">
+                        <img src="/assets/study-hours-v1-513.webp" srcset="/assets/study-hours-v1-256.webp 256w, /assets/study-hours-v1-513.webp 513w" sizes="(max-width: 640px) 68vw, 250px" alt="StayFocus study hours tracking and sponsor skipping" width="513" height="1067" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="showcase-info">
@@ -335,7 +390,7 @@
         <div class="container">
             <div class="footer-inner">
                 <div class="footer-brand">
-                    <img src="logo stayfocus.jpg" alt="StayFocus" width="28" height="28" style="border-radius:6px">
+                    <img src="/assets/stayfocus-logo-v1-64.webp" srcset="/assets/stayfocus-logo-v1-64.webp 64w, /assets/stayfocus-logo-v1-128.webp 128w, /assets/stayfocus-logo-v1-256.webp 256w" sizes="28px" alt="StayFocus" width="28" height="28" style="border-radius:6px">
                     <span>StayFocus</span>
                 </div>
                 <div class="footer-links">
