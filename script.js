@@ -1,30 +1,15 @@
 /* ═══════════════════════════════════════════════════════
-   StayFocus — Lenis smooth scroll + Story scroll animation
+   StayFocus — Story scroll animation
    ═══════════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
-
-    // ─── Lenis Smooth Scroll ─────────────────────────
-    const lenis = new Lenis({
-        duration: 1.3,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-    });
-
-    // Smooth anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-            e.preventDefault();
-            const target = document.querySelector(a.getAttribute('href'));
-            if (target) lenis.scrollTo(target, { offset: -70 });
-        });
-    });
+    document.documentElement.classList.add('js-enabled');
 
     // ─── Navbar scroll state ─────────────────────────
     const navbar = document.getElementById('navbar');
 
     // ─── Reveal on scroll (IntersectionObserver) ─────
-    const revealObserver = new IntersectionObserver((entries) => {
+    const revealObserver = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
@@ -33,7 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    document.querySelectorAll('.reveal').forEach(el => {
+        if (revealObserver) revealObserver.observe(el);
+        else el.classList.add('visible');
+    });
 
     // ─── Helpers ─────────────────────────────────────
     function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -43,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ─── Story Section: Scroll-Driven Animation ──────
     const storySection = document.getElementById('story');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const distractions = document.querySelectorAll('.distraction');
     const wastedText = document.getElementById('wastedText');
     const destroyX = document.getElementById('destroyX');
@@ -146,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
         navbar.classList.toggle('scrolled', window.scrollY > 50);
 
         // Story scroll progress
-        if (storySection) {
+        if (storySection && !prefersReducedMotion) {
             const rect = storySection.getBoundingClientRect();
             const h = storySection.offsetHeight;
             const vh = window.innerHeight;
@@ -155,12 +144,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function raf(time) {
-        lenis.raf(time);
-        update();
-        requestAnimationFrame(raf);
+    if (storySection && prefersReducedMotion) animateStory(1);
+
+    let updatePending = false;
+    function scheduleUpdate() {
+        if (updatePending) return;
+        updatePending = true;
+        requestAnimationFrame(() => {
+            updatePending = false;
+            update();
+        });
     }
-    requestAnimationFrame(raf);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    update();
 
     // ─── Magnetic hover on gold buttons ──────────────
     document.querySelectorAll('.btn-gold').forEach(btn => {
