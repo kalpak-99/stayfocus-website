@@ -673,3 +673,98 @@ section[id] { scroll-margin-top: 86px; }
     #story { height: 100vh; height: 100svh; }
 }
 
+/* ─── Hero disambiguation & Guides hub ─────────────── */
+.hero-disambig {
+    max-width: 520px;
+    font-size: 0.8rem;
+    color: var(--txt2);
+    line-height: 1.5;
+}
+.hero-disambig a {
+    color: var(--gold-l);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#guides { padding: 80px 0; }
+.guides-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+.guide-card {
+    display: block;
+    background: var(--bg3);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 18px;
+    padding: 24px 22px;
+    transition: transform 0.3s var(--ease), border-color 0.3s, background 0.3s;
+}
+.guide-card:hover {
+    transform: translateY(-4px);
+    background: var(--bg4);
+    border-color: var(--gold-bdr);
+}
+.guide-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--gold-sub);
+    border: 1px solid var(--gold-bdr);
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+.guide-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.06rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--txt);
+}
+.guide-card p {
+    font-size: 0.88rem;
+    color: var(--txt2);
+    line-height: 1.6;
+}
+.dl-meta a {
+    color: var(--gold-l);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.footer-links { flex-wrap: wrap; justify-content: center; }
+
+.dl-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 2500;
+    transform: translate(-50%, 16px);
+    opacity: 0;
+    pointer-events: none;
+    background: #14141f;
+    border: 1px solid var(--gold-bdr);
+    color: var(--txt);
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+    transition: opacity 0.25s, transform 0.25s;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+}
+.dl-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.dl-toast a { color: var(--gold-l); font-weight: 600; text-decoration: underline; }
+
+@media (max-width: 900px) {
+    .guides-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+    #guides { padding: 56px 0; }
+    .guides-grid { grid-template-columns: 1fr; }
+    .footer-inner { gap: 14px; }
+}
+

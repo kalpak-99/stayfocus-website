@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   StayFocus — Story scroll animation
+   StayFocus — Story scroll animation + download tracking
    ═══════════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -23,6 +23,67 @@ document.addEventListener('DOMContentLoaded', () => {
         else el.classList.add('visible');
     });
 
+    // ─── Conversion & APK Download Tracking Hook ─────
+    // Dispatches a standardized event to any installed analytics tool
+    // (GA4 gtag, GTM dataLayer, Plausible, Vercel Web Analytics) without
+    // adding third-party trackers or cookies by default.
+    function emitEvent(name, props) {
+        try {
+            window.dispatchEvent(new CustomEvent('stayfocus:event', { detail: { name, ...props } }));
+            if (typeof window.gtag === 'function') window.gtag('event', name, props);
+            if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: name, ...props });
+            if (typeof window.plausible === 'function') window.plausible(name, { props });
+            if (typeof window.va === 'function') window.va('event', { name, data: props });
+        } catch (_) {
+            // Never block navigation or download if an analytics hook fails
+        }
+    }
+
+    let toastTimer = null;
+    function showDownloadToast() {
+        let toast = document.getElementById('dlToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'dlToast';
+            toast.className = 'dl-toast';
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+            toast.innerHTML = 'Starting StayFocus v1.0.1 APK download (12.5 MB, Android 8.0+). <a href="/install-and-faq.html">Installation guide</a>';
+            document.body.appendChild(toast);
+        }
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 5500);
+    }
+
+    document.querySelectorAll('a[href$=".apk"], a[data-track="apk-download"]').forEach(link => {
+        link.addEventListener('click', () => {
+            const location = link.dataset.downloadLocation || link.id || 'unknown';
+            const payload = {
+                file: 'app-debug.apk',
+                app_version: '1.0.1',
+                location,
+                page_path: window.location.pathname || '/',
+                referrer_host: (() => {
+                    try { return document.referrer ? new URL(document.referrer).hostname : 'direct'; }
+                    catch (_) { return 'unknown'; }
+                })()
+            };
+            emitEvent('apk_download_click', payload);
+            showDownloadToast();
+        });
+    });
+
+    document.querySelectorAll('a[data-track-nav]').forEach(link => {
+        link.addEventListener('click', () => {
+            emitEvent('guide_navigation_click', {
+                target: link.getAttribute('href') || '',
+                label: link.dataset.trackNav,
+                page_path: window.location.pathname || '/'
+            });
+        });
+    });
+
     // ─── Helpers ─────────────────────────────────────
     function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
     function mapRange(val, inLo, inHi, outLo, outHi) {
@@ -37,17 +98,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const destroyX = document.getElementById('destroyX');
     const sfReveal = document.getElementById('sfReveal');
 
-    // Distraction positions: where each pill flies in FROM
     const flyFrom = [
-        { x: -300, y: -200 },   // top-left: from far left
-        { x: 300, y: -200 },    // top-right: from far right
-        { x: -350, y: 0 },      // mid-left
-        { x: 350, y: 0 },       // mid-right
-        { x: -300, y: 200 },    // bot-left
-        { x: 300, y: 200 },     // bot-right
+        { x: -300, y: -200 },
+        { x: 300, y: -200 },
+        { x: -350, y: 0 },
+        { x: 350, y: 0 },
+        { x: -300, y: 200 },
+        { x: 300, y: 200 },
     ];
 
-    // Scatter-out positions (when destroyed)
     const scatterTo = [
         { x: -600, y: -400, rot: -45 },
         { x: 600, y: -350, rot: 30 },
@@ -58,29 +117,17 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     function animateStory(progress) {
-        /*
-         * Timeline:
-         * 0.00 - 0.25: Distractions fly in from edges → settle at their positions
-         * 0.25 - 0.42: "3 hours later... Zero lectures watched." text appears
-         * 0.42 - 0.58: Big ✕ slams in, distractions shake & scatter away
-         * 0.58 - 0.68: Everything clears (brief pause)
-         * 0.68 - 1.00: StayFocus logo + text appears with golden glow
-         */
-
-        // ── Phase 1: Distractions fly in ──
         distractions.forEach((d, i) => {
             const stagger = i * 0.025;
             const flyIn = mapRange(progress, 0.02 + stagger, 0.20 + stagger, 0, 1);
 
             if (progress < 0.42) {
-                // Flying in or settled
                 const tx = flyFrom[i].x * (1 - flyIn);
                 const ty = flyFrom[i].y * (1 - flyIn);
                 d.style.opacity = flyIn;
                 d.style.transform = `translate(${tx}px, ${ty}px) scale(${0.5 + flyIn * 0.5})`;
                 d.style.filter = `blur(${(1 - flyIn) * 6}px)`;
             } else if (progress < 0.60) {
-                // Shake & scatter
                 const scatter = mapRange(progress, 0.42, 0.58, 0, 1);
                 const shake = scatter < 0.3 ? Math.sin(scatter * 60) * 8 : 0;
                 const tx = scatterTo[i].x * scatter;
@@ -94,7 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // ── Phase 2: Wasted time text ──
         if (wastedText) {
             const textIn = mapRange(progress, 0.22, 0.32, 0, 1);
             const textOut = mapRange(progress, 0.42, 0.50, 1, 0);
@@ -104,7 +150,6 @@ document.addEventListener('DOMContentLoaded', () => {
             wastedText.style.transform = `translateY(${textY}px)`;
         }
 
-        // ── Phase 3: Destroy X ──
         if (destroyX) {
             const xIn = mapRange(progress, 0.42, 0.48, 0, 1);
             const xOut = mapRange(progress, 0.55, 0.62, 1, 0);
@@ -115,26 +160,20 @@ document.addEventListener('DOMContentLoaded', () => {
             destroyX.style.transform = `scale(${xScale}) rotate(${xRot}deg)`;
         }
 
-        // ── Phase 4: StayFocus reveal ──
         if (sfReveal) {
             const sfIn = mapRange(progress, 0.65, 0.82, 0, 1);
             const sfScale = mapRange(progress, 0.65, 0.82, 0.5, 1);
             const sfY = mapRange(progress, 0.65, 0.82, 40, 0);
             sfReveal.style.opacity = clamp(sfIn, 0, 1);
             sfReveal.style.transform = `translateY(${sfY}px) scale(${sfScale})`;
-
-            // Golden glow behind logo
             const glowIntensity = clamp(sfIn, 0, 1);
             sfReveal.style.filter = `drop-shadow(0 0 ${glowIntensity * 40}px rgba(201,168,76,${glowIntensity * 0.4}))`;
         }
     }
 
-    // ─── RAF Loop ────────────────────────────────────
     function update() {
-        // Navbar
-        navbar.classList.toggle('scrolled', window.scrollY > 50);
+        if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 50);
 
-        // Story scroll progress
         if (storySection && !prefersReducedMotion) {
             const rect = storySection.getBoundingClientRect();
             const h = storySection.offsetHeight;
@@ -155,9 +194,11 @@ document.addEventListener('DOMContentLoaded', () => {
             update();
         });
     }
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-    update();
+    if (navbar || storySection) {
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('resize', scheduleUpdate);
+        update();
+    }
 
     // ─── Magnetic hover on gold buttons ──────────────
     document.querySelectorAll('.btn-gold').forEach(btn => {
@@ -183,5 +224,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         card.addEventListener('mouseleave', () => { card.style.background = ''; });
     });
-
 });
