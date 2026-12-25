@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StayFocus Privacy Policy | Current App Data Practices</title>
-    <meta name="description" content="StayFocus privacy policy covering app data, device storage, third-party services and current no-login practices.">
+    <title>StayFocus Privacy Policy | App &amp; Website Data Practices</title>
+    <meta name="description" content="Updated December 25, 2026: StayFocus v1.0.1 privacy policy covering local storage, optional Google Sign-In, Firebase Analytics, Crashlytics, query classification, SponsorBlock, and Vercel Web Analytics.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.stayfocus.in/privacy-policy.html">
     <meta property="og:site_name" content="StayFocus">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="StayFocus Privacy Policy | Current App Data Practices">
-    <meta property="og:description" content="StayFocus data practices, device storage, third-party services and contact details.">
+    <meta property="og:title" content="StayFocus Privacy Policy | App &amp; Website Data Practices">
+    <meta property="og:description" content="How StayFocus v1.0.1 handles local data, optional Google Sign-In, Firebase services, study-content filtering, and website analytics.">
     <meta property="og:url" content="https://www.stayfocus.in/privacy-policy.html">
     <meta property="og:image" content="https://www.stayfocus.in/assets/stayfocus-social-v1.jpg">
     <meta property="og:image:alt" content="StayFocus app icon">
-    <meta name="twitter:image:alt" content="StayFocus app icon">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="StayFocus Privacy Policy | Current App Data Practices">
-    <meta name="twitter:description" content="StayFocus data practices, device storage, third-party services and contact details.">
+    <meta name="twitter:title" content="StayFocus Privacy Policy | App &amp; Website Data Practices">
+    <meta name="twitter:description" content="StayFocus v1.0.1 data practices, Firebase services, optional Google Sign-In, and contact details.">
     <meta name="twitter:image" content="https://www.stayfocus.in/assets/stayfocus-social-v1.jpg">
+    <meta name="twitter:image:alt" content="StayFocus app icon">
     <link rel="icon" type="image/webp" href="/assets/stayfocus-logo-v1-128.webp" sizes="128x128">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700;800&amp;display=swap" rel="stylesheet"></noscript>
@@ -33,8 +33,8 @@
             --gold-glow: rgba(201,168,76,0.30);
             --gold-bdr: rgba(201,168,76,0.15);
             --txt: #f0f0f5;
-            --txt2: #8c8ca0;
-            --txt3: #55556a;
+            --txt2: #a5a5b8;
+            --txt3: #70708a;
         }
         body {
             font-family: 'Inter', -apple-system, sans-serif;
@@ -44,147 +44,129 @@
             padding: 0;
             margin: 0;
         }
-        .container {
-            width: 100%;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 24px 80px;
-        }
+        .container { width: 100%; max-width: 820px; margin: 0 auto; padding: 40px 24px 80px; }
         header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding: 20px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            margin-bottom: 40px;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 12px; padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 40px;
         }
         .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: var(--txt);
-            text-decoration: none;
+            display: flex; align-items: center; gap: 10px;
+            font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem;
+            color: var(--txt); text-decoration: none;
         }
-        .logo img {
-            border-radius: 8px;
-        }
+        .logo img { border-radius: 8px; }
         .btn-back {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            padding: 8px 18px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.03);
-            color: var(--txt2);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.3s;
-            text-decoration: none;
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.85rem;
+            padding: 8px 18px; border-radius: 10px;
+            background: rgba(255,255,255,0.03); color: var(--txt2);
+            border: 1px solid rgba(255,255,255,0.08); text-decoration: none;
         }
-        .btn-back:hover {
-            background: var(--gold);
-            color: var(--bg);
-            border-color: var(--gold);
-            box-shadow: 0 4px 20px var(--gold-glow);
-        }
+        .btn-back:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
         h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2rem, 5vw, 2.8rem);
-            font-weight: 800;
-            margin-bottom: 30px;
-            color: var(--gold);
+            font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 800; margin-bottom: 16px; color: var(--gold);
         }
         h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-top: 40px;
-            margin-bottom: 16px;
-            border-bottom: 1px solid rgba(201,168,76,0.2);
-            padding-bottom: 8px;
-            color: var(--gold-l);
+            font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 600;
+            margin-top: 38px; margin-bottom: 14px;
+            border-bottom: 1px solid rgba(201,168,76,0.2); padding-bottom: 8px; color: var(--gold-l);
         }
-        p {
-            color: var(--txt2);
-            margin-bottom: 20px;
+        p, ul { color: var(--txt2); margin-bottom: 18px; }
+        ul { padding-left: 22px; }
+        li { margin-bottom: 8px; }
+        strong { color: var(--txt); }
+        a { color: var(--gold); text-decoration: none; overflow-wrap: anywhere; }
+        a:hover { color: var(--gold-l); text-decoration: underline; }
+        .note {
+            background: var(--bg3); border-left: 3px solid var(--gold);
+            padding: 16px 20px; border-radius: 0 12px 12px 0; margin: 22px 0;
         }
-        ul {
-            color: var(--txt2);
-            margin-bottom: 20px;
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        a {
-            color: var(--gold);
-            text-decoration: none;
-            transition: color 0.3s;
-            overflow-wrap: anywhere;
-        }
-        a:hover {
-            color: var(--gold-l);
-            text-decoration: underline;
-        }
-        hr {
-            border: none;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            margin: 40px 0;
-        }
+        .note p { margin-bottom: 0; font-size: 0.94rem; }
+        hr { border: none; border-top: 1px solid rgba(255,255,255,0.05); margin: 40px 0; }
         @media (max-width: 480px) {
             .container { padding: 24px 18px 56px; }
-            header { padding: 14px 0; margin-bottom: 28px; }
             h1 { font-size: clamp(1.8rem, 8vw, 2.4rem); }
-            h2 { font-size: 1.2rem; }
         }
     </style>
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
     <div class="container">
         <header>
-            <a href="index.html" class="logo">
+            <a href="/" class="logo">
                 <img src="/assets/stayfocus-logo-v1-64.webp" srcset="/assets/stayfocus-logo-v1-64.webp 64w, /assets/stayfocus-logo-v1-128.webp 128w, /assets/stayfocus-logo-v1-256.webp 256w" sizes="32px" alt="StayFocus" width="32" height="32">
                 <span>StayFocus</span>
             </a>
-            <a href="index.html" class="btn-back">← Back to Home</a>
+            <a href="/" class="btn-back">← Back to Home</a>
         </header>
 
         <h1>StayFocus Privacy Policy</h1>
-        <p>Last updated: December 9, 2026. This policy describes the current StayFocus Android app provided by HKion. It does not replace the privacy policies of third-party services.</p>
+        <p><strong>Last updated:</strong> December 25, 2026 (covers StayFocus Android app <code>v1.0.1</code> and <code>www.stayfocus.in</code>). Provided by HKion.</p>
 
-        <h2>Current app data practices</h2>
-        <p>As of December 9, 2026, StayFocus does not require an account or login. HKion does not collect, receive or store personal information, account details, study history, timer sessions or usage analytics from the app on HKion-operated servers.</p>
-        <p>StayFocus includes timer and progress features. Information needed to display those features may be stored locally on your device. That local app data is not sent to HKion under the current app configuration. You can clear local app storage in Android settings; uninstalling the app may also remove data stored on the device.</p>
+        <div class="note">
+            <p><strong>Summary:</strong> You can use StayFocus without creating an account, and your study history, playlists, Pomodoro logs, streaks, and downloads stay on your device. This policy explains what optional and diagnostic data services are built into StayFocus v1.0.1.</p>
+        </div>
 
-        <h2>Third-party services</h2>
-        <p>The app connects to Google Play Services and requests video content from third-party providers. Those providers may process technical connection information, such as an IP address or device information, under their own privacy policies. HKion does not control their data practices.</p>
+        <h2>1. Data stored locally on your device</h2>
+        <p>StayFocus uses an on-device Room database and Android DataStore preferences to store:</p>
         <ul>
-            <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+            <li>Watch history, Watch Later items, saved playlists, channel subscriptions, and offline downloads.</li>
+            <li>Pomodoro timer sessions, daily/weekly goals, study streaks, and study-hour totals.</li>
+            <li>App preferences (such as your selected exam track, video quality, and SponsorBlock toggle).</li>
+        </ul>
+        <p>Android system backup is disabled (<code>allowBackup="false"</code>). You can delete all local app data at any time via <em>Android Settings → Apps → StayFocus → Storage → Clear storage</em>, or by uninstalling the app.</p>
+
+        <h2>2. Optional Google Sign-In &amp; YouTube sync</h2>
+        <p>Signing in with Google is optional. If you choose to sign in using Android Credential Manager and Firebase Authentication:</p>
+        <ul>
+            <li>Firebase Authentication processes your basic Google account identifiers (email address, display name, profile photo URL, and Firebase user ID) to maintain your sign-in session.</li>
+            <li>The app requests the read-only YouTube permission (<code>youtube.readonly</code>) solely so you can optionally view/sync your existing YouTube liked videos and playlists inside StayFocus.</li>
+            <li>You can sign out inside the app or revoke StayFocus's access at any time from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account permissions page</a>.</li>
         </ul>
 
-        <h2>Website visits</h2>
-        <p>This policy mainly covers the Android app. The website loads fonts from Google Fonts, so your browser requests font files from Google and may share ordinary technical request information, such as your IP address. The website source currently has no first-party analytics script. The website host may process standard access logs according to its own settings and retention policy.</p>
+        <h2>3. Firebase Analytics &amp; Crashlytics</h2>
+        <p>StayFocus v1.0.1 includes Google Firebase SDKs to understand basic app reliability and fix crashes:</p>
+        <ul>
+            <li><strong>Firebase Analytics:</strong> Logs basic app lifecycle events (such as <code>app_open</code>) alongside standard SDK technical metadata (app version, device model, OS version, approximate region derived from IP address, and Firebase installation identifier).</li>
+            <li><strong>Firebase Crashlytics:</strong> Collects crash stack traces, device state metadata, and installation identifiers when an error occurs so HKion can diagnose and fix bugs.</li>
+            <li><strong>Optional installation heartbeat:</strong> An opt-in daily heartbeat (disabled unless opted in and configured) can send an anonymous installation ID, app version, release ID, Android API level, and <code>app_open</code> event. It never sends viewing or search history.</li>
+        </ul>
 
-        <h2>Children and families</h2>
-        <p>The current app does not provide account registration and HKion does not receive personal or study-usage data from it. Third-party services may have their own age requirements and data practices. Parents or guardians with questions can contact HKion using the details below.</p>
+        <h2>4. Educational query &amp; content classification</h2>
+        <p>Obvious study and non-study search queries are checked locally on your device using rule lists. For ambiguous searches or home-feed items, StayFocus can send the limited text needed to classify whether the item is educational—such as the search query text (up to 300 characters), selected exam goal, or public video title/channel/description—to a HKion-configured Google Cloud Function endpoint powered by Gemini. Server-side requests use short-lived Firebase authentication tokens so API keys remain on the server.</p>
 
-        <h2>Data retention and deletion</h2>
-        <p>Because the current app has no login system and HKion does not receive app data on its servers, HKion has no app account or study-history records to provide or delete. Data stored locally on your device can be cleared through Android app-storage settings. Website access logs, if retained by the hosting provider, are subject to that provider's configuration.</p>
+        <h2>5. Third-party video, skip-segment &amp; update services</h2>
+        <p>When you stream, search, check for updates, or skip sponsor segments, your device connects directly to:</p>
+        <ul>
+            <li><strong>YouTube / Google services</strong> to load educational video metadata, thumbnails, and streams. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>)</li>
+            <li><strong>SponsorBlock API</strong> (when enabled) to fetch crowd-sourced sponsor-segment timestamps for supported videos.</li>
+            <li><strong>GitHub</strong> (<code>raw.githubusercontent.com</code>) to check whether a newer StayFocus version is available via <code>version.json</code>.</li>
+        </ul>
+        <p>Those providers may process standard technical connection data (such as your IP address) under their own privacy policies.</p>
 
-        <h2>Future changes</h2>
-        <p>This policy describes the app as it works today. If a future version adds login, cloud sync, analytics or another feature that changes data handling, HKion will update this policy to describe the data involved and the applicable services when that feature is introduced.</p>
-        <p>This policy is effective as of December 9, 2026.</p>
+        <h2>6. Website visits (<code>www.stayfocus.in</code>)</h2>
+        <ul>
+            <li><strong>Vercel Web Analytics:</strong> This website uses privacy-friendly, cookieless Vercel Web Analytics to measure aggregate page views and basic click events (such as APK download button clicks).</li>
+            <li><strong>Google Fonts &amp; Hosting:</strong> The site loads fonts from Google Fonts and is hosted on Vercel, which may process ordinary HTTP request logs (such as IP address and browser user agent) under their respective policies.</li>
+        </ul>
 
-        <h2>Contact HKion</h2>
-        <p>For privacy questions, contact HKion at <a href="mailto:harshvardhanmertiya14@gmail.com">harshvardhanmertiya14@gmail.com</a>.</p>
-        
+        <h2>7. Children and families</h2>
+        <p>StayFocus is designed for students (such as JEE, NEET, and school-board learners) and works without Google Sign-In. Parents or guardians who have questions about optional sign-in, third-party video content, or diagnostics can contact HKion using the email below.</p>
+
+        <h2>8. Data retention, deletion &amp; contact</h2>
+        <ul>
+            <li><strong>Local app data:</strong> Clear via Android app settings or uninstall StayFocus.</li>
+            <li><strong>Optional Google/Firebase account data:</strong> Sign out in-app, revoke access in Google Account settings, or email HKion to request deletion of any associated Firebase Auth record.</li>
+            <li><strong>Contact HKion:</strong> <a href="mailto:harshvardhanmertiya14@gmail.com">harshvardhanmertiya14@gmail.com</a></li>
+        </ul>
+
+        <h2>9. Changes to this policy</h2>
+        <p>HKion updates this policy whenever StayFocus introduces new features or changes how data is processed. This revision takes effect December 25, 2026.</p>
         <hr>
     </div>
 </body>
