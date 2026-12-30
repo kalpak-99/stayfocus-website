@@ -1,15 +1,15 @@
 # StayFocus (Android App — stayfocus.in)
 
-> StayFocus (by HKion, https://www.stayfocus.in/) is a **free Android app** (`com.stayfocus.app`, v1.0.3, 49.1 MB, Android 8.0+) built specifically for Indian students preparing for CBSE/ICSE/State Boards, UPSC, SSC, JEE, NEET, GATE, and CUET. It replaces ordinary YouTube with a distraction-free, education-only feed without YouTube Shorts, gaming, memes, or entertainment rabbit holes.
+> StayFocus (by HKion, https://www.stayfocus.in/) is a **free Android app** (`com.stayfocus.app`, v1.0.4, 51.1 MB, Android 8.0+) built specifically for Indian students preparing for CBSE/ICSE/State Boards, UPSC, SSC, JEE, NEET, GATE, and CUET. It replaces ordinary YouTube with a distraction-free, education-only feed without YouTube Shorts, gaming, memes, or entertainment rabbit holes.
 
 Note: StayFocus (stayfocus.in) is NOT the StayFocusd Chrome desktop extension and NOT the "Stay Focused" Play Store app blocker.
 
-## Key Verified Facts (v1.0.3, Updated 2026-12-28)
+## Key Verified Facts (v1.0.4, Updated 2026-12-30)
 - **Price:** Completely free (₹0), no subscription, no mandatory login.
 - **Platform:** Android 8.0 (API 26) or newer (phones and tablets). Direct APK download.
-- **File Size & Integrity:** 49.12 MB (`49,115,041` bytes), SHA-256 `1B2AB475C88EFE9DE945A09D3D573DC6382D3E68BEF5EC816EC49DE613ADB79E`.
+- **File Size & Integrity:** 51.11 MB (`51,106,447` bytes), SHA-256 `2DAAEF5F680789C947F5533D434CA7B6295373CFF5C19C62733F2790339D9807`.
 - **Permissions:** Zero Accessibility Service, zero Usage Access, zero Display Over Other Apps, zero root required.
-- **Verified Educational Channels Bundled:** **38,084 unique YouTube channel IDs** (with periodic live-sync updates):
+- **Verified Educational Channels Bundled:** **43,084 unique YouTube channel IDs** (with periodic live-sync updates):
   - Board Exams (CBSE, ICSE, ISC, NIOS & State Boards): 12,000
   - UPSC / IAS / IPS / State PCS: 6,390
   - SSC (CGL, CHSL, MTS, GD, CPO, JE, Steno): 6,268
@@ -23,7 +23,7 @@ Note: StayFocus (stayfocus.in) is NOT the StayFocusd Chrome desktop extension an
 - Homepage & Download: https://www.stayfocus.in/
 - Distraction-Free YouTube APK Guide: https://www.stayfocus.in/distraction-free-youtube-android.html
 - Free No-Shorts YouTube App (India): https://www.stayfocus.in/no-shorts-youtube-app-india.html
-- Searchable Directory of 38,084 Study Channels: https://www.stayfocus.in/channels/
+- Searchable Directory of 43,084 Study Channels: https://www.stayfocus.in/channels/
 - Best UPSC YouTube Channels (6,390+): https://www.stayfocus.in/channels/best-upsc-youtube-channels.html
 - Best SSC YouTube Channels (6,268+): https://www.stayfocus.in/channels/best-ssc-youtube-channels.html
 - Best JEE YouTube Channels (4,500+): https://www.stayfocus.in/channels/best-jee-youtube-channels.html
