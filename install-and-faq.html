@@ -139,16 +139,20 @@
                     </thead>
                     <tbody>
                         <tr><td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td><td>Stream lectures, fetch SponsorBlock skip segments, download videos, and check network status.</td></tr>
-                        <tr><td><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td><td>Keep your Pomodoro timer running accurately when you minimize the app or turn off the screen.</td></tr>
+                        <tr><td><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td><td>Keep your Pomodoro timer and alarm alerts running accurately when you minimize the app or turn off the screen.</td></tr>
                         <tr><td><code>FOREGROUND_SERVICE_DATA_SYNC</code></td><td>Keep offline video and playlist downloads running reliably in the background.</td></tr>
-                        <tr><td><code>POST_NOTIFICATIONS</code></td><td>Show Pomodoro focus/break completion alerts and download progress notifications.</td></tr>
+                        <tr><td><code>FOREGROUND_SERVICE_SPECIAL_USE</code></td><td>Run the optional user-started App Blocker countdown timer only while a Focus Lock session is active.</td></tr>
+                        <tr><td><code>PACKAGE_USAGE_STATS</code> <em>(optional, opt-in)</em></td><td>Used strictly on-device when you enable App Blocker so StayFocus can detect when a blocked distracting app opens. Never collected or uploaded.</td></tr>
+                        <tr><td><code>SYSTEM_ALERT_WINDOW</code> <em>(optional, opt-in)</em></td><td>Used strictly when you enable App Blocker to display the lock screen countdown over a blocked app during your chosen timer.</td></tr>
+                        <tr><td><code>QUERY_ALL_PACKAGES</code></td><td>List installed apps locally inside the App Blocker picker so you can choose which distracting apps to lock. Never uploaded.</td></tr>
+                        <tr><td><code>POST_NOTIFICATIONS</code></td><td>Show Pomodoro focus/break completion alarms, App Blocker timer status, and download progress notifications.</td></tr>
                         <tr><td><code>VIBRATE</code> &amp; <code>WAKE_LOCK</code></td><td>Alert you when a study session ends and avoid cutting off active playback/downloads.</td></tr>
                         <tr><td><code>WRITE_EXTERNAL_STORAGE</code> (Android 9 and older only)</td><td>Save downloaded media files on legacy devices (<code>maxSdkVersion="28"</code>). Not requested on Android 10+.</td></tr>
                     </tbody>
                 </table>
             </div>
             <div class="callout ok">
-                <p><strong>Permissions StayFocus does NOT request:</strong> No Accessibility Service, No Usage Access, No Display Over Other Apps, No Contacts, No Location, No Camera, No Microphone, and No SMS/Phone permissions.</p>
+                <p><strong>Permissions StayFocus does NOT request:</strong> No Accessibility Service, No Contacts, No Location, No Camera, No Microphone, and No SMS/Phone permissions. Usage Access and Display Over Other Apps are completely optional and stay strictly on your device.</p>
             </div>
         </section>
 

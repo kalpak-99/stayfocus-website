@@ -142,7 +142,13 @@
         <h2>4. Educational query &amp; content classification</h2>
         <p>Obvious study and non-study search queries are checked locally on your device using rule lists. For ambiguous searches or home-feed items, StayFocus can send the limited text needed to classify whether the item is educational—such as the search query text (up to 300 characters), selected exam goal, or public video title/channel/description—to a HKion-configured Google Cloud Function endpoint powered by Gemini. Server-side requests use short-lived Firebase authentication tokens so API keys remain on the server.</p>
 
-        <h2>5. Third-party video, skip-segment &amp; update services</h2>
+        <h2>5. Optional App Blocker &amp; Live Study Ranks (<code>v1.0.4</code>)</h2>
+        <ul>
+            <li><strong>App Blocker (on-device only):</strong> If you choose to enable App Blocker, StayFocus uses optional Usage Access (<code>PACKAGE_USAGE_STATS</code>), Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>), and the local installed-app list (<code>QUERY_ALL_PACKAGES</code>) strictly on your phone to show a lock countdown when you open apps you chose to block. No app-usage history or installed-app list is ever uploaded or shared.</li>
+            <li><strong>Live Study Ranks (Cloud Firestore):</strong> The <em>Ranks</em> tab syncs only your display name, selected exam goal, optional avatar URL, streak count, and study minutes (today, week, and all-time) to Google Cloud Firestore (<code>stayfocus-001</code>) so students can compare study consistency honestly. Security rules restrict writes to the signed-in account owner (<code>request.auth.uid == userId</code>).</li>
+        </ul>
+
+        <h2>6. Third-party video, skip-segment &amp; update services</h2>
         <p>When you stream, search, check for updates, or skip sponsor segments, your device connects directly to:</p>
         <ul>
             <li><strong>YouTube / Google services</strong> to load educational video metadata, thumbnails, and streams. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>)</li>
@@ -151,23 +157,23 @@
         </ul>
         <p>Those providers may process standard technical connection data (such as your IP address) under their own privacy policies.</p>
 
-        <h2>6. Website visits (<code>www.stayfocus.in</code>)</h2>
+        <h2>7. Website visits (<code>www.stayfocus.in</code>)</h2>
         <ul>
             <li><strong>Vercel Web Analytics:</strong> This website uses privacy-friendly, cookieless Vercel Web Analytics to measure aggregate page views and basic click events (such as APK download button clicks).</li>
             <li><strong>Google Fonts &amp; Hosting:</strong> The site loads fonts from Google Fonts and is hosted on Vercel, which may process ordinary HTTP request logs (such as IP address and browser user agent) under their respective policies.</li>
         </ul>
 
-        <h2>7. Children and families</h2>
+        <h2>8. Children and families</h2>
         <p>StayFocus is designed for students (such as JEE, NEET, and school-board learners) and works without Google Sign-In. Parents or guardians who have questions about optional sign-in, third-party video content, or diagnostics can contact HKion using the email below.</p>
 
-        <h2>8. Data retention, deletion &amp; contact</h2>
+        <h2>9. Data retention, deletion &amp; contact</h2>
         <ul>
             <li><strong>Local app data:</strong> Clear via Android app settings or uninstall StayFocus.</li>
             <li><strong>Optional Google/Firebase account data:</strong> Sign out in-app, revoke access in Google Account settings, or email HKion to request deletion of any associated Firebase Auth record.</li>
             <li><strong>Contact HKion:</strong> <a href="mailto:harshvardhanmertiya14@gmail.com">harshvardhanmertiya14@gmail.com</a></li>
         </ul>
 
-        <h2>9. Changes to this policy</h2>
+        <h2>10. Changes to this policy</h2>
         <p>HKion updates this policy whenever StayFocus introduces new features or changes how data is processed. This revision takes effect December 30, 2026.</p>
         <hr>
     </div>
